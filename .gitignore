@@ -1,0 +1,13 @@
+# Ambientes Virtuais
+venv/
+
+# Arquivos sensíveis
+.env
+
+# Dados gerados (opcional, se você quiser manter o CSV original limpo)
+data/products_enriched.csv 
+
+# Cache do Python e IDEs
+__pycache__/
+*.pyc
+.vscode/
