@@ -61,6 +61,16 @@ Os dados originais são combinados com as novas descrições e títulos gerados 
     python main.py
     ```
 
+## 🔧 Customização
+
+Você pode alterar o **nome da financeira** exibido na interface definindo a variável de ambiente `COMPANY_NAME` (ou adicionar no arquivo `.env`). Exemplo:
+
+```
+COMPANY_NAME="Minha Financeira"
+```
+
+Ao iniciar o serviço (via Waitress/NSSM/Docker), a aplicação usará esse valor nos templates.
+
 ## 📊 Demonstração de Resultados
 
 **Exemplo de Entrada (`data/products.csv`):**
@@ -68,3 +78,9 @@ Os dados originais são combinados com as novas descrições e títulos gerados 
 product_id,name,specifications,keywords,target_audience
 101,Cadeira Gamer Alpha,Design ergonômico, conforto, jogadores e streamers
 ```
+
+## 🔧 Deploy & Healthcheck
+
+- Endpoint útil: `GET /healthz` — retorna `200` com JSON `{ "status":"ok", "templates_exist": true, "template_files": [...] }` quando a aplicação e os templates estão disponíveis. Use este endpoint para monitoramento / probes.
+- Ao rodar em Windows com NSSM, configure o comando para executar com Waitress: `python -m waitress --listen=0.0.0.0:5000 Ricardo:app` e direcione logs para um arquivo (já incluído no repositório em `logs/`).
+
